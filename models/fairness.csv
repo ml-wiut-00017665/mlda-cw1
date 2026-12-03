@@ -1,0 +1,15 @@
+model,group type,group,people,median error (%),median abs error (%)
+Full (with demographics),sex,Female,8014,1.52458448527383,24.089857537141917
+Full (with demographics),sex,Male,9774,0.9721505661684553,28.260003693671504
+Full (with demographics),race_eth,Asian (non-Hisp.),1375,-0.9440323264658719,26.509121316588647
+Full (with demographics),race_eth,Black (non-Hisp.),1461,1.8194681837275148,27.50584061807443
+Full (with demographics),race_eth,Hispanic,5896,0.4794254857535436,25.637171452116597
+Full (with demographics),race_eth,Other (non-Hisp.),690,-1.037022381572654,27.00727854216261
+Full (with demographics),race_eth,White (non-Hisp.),8366,2.178119568394851,26.48762053449453
+Job-only,sex,Female,8014,6.551647743055808,25.58357692304925
+Job-only,sex,Male,9774,-3.110572867313963,28.007160876288744
+Job-only,race_eth,Asian (non-Hisp.),1375,-3.5211462693917555,27.758407216442908
+Job-only,race_eth,Black (non-Hisp.),1461,9.081814823935083,29.755003556868946
+Job-only,race_eth,Hispanic,5896,3.2403175787983054,26.51155410587502
+Job-only,race_eth,Other (non-Hisp.),690,0.09200396224066618,28.219591763796515
+Job-only,race_eth,White (non-Hisp.),8366,-0.2318340460522476,26.605437011922827

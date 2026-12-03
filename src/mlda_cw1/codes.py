@@ -133,3 +133,36 @@ def occupation_group(occp: pd.Series) -> pd.Series:
 def industry_sector(indp: pd.Series) -> pd.Series:
     """Collapse ~250 detailed industry codes into 18 sectors."""
     return _group_by_range(indp, INDP_SECTORS)
+
+
+# ---------------------------------------------------------------------------
+# Field of bachelor's degree (FOD1P): ~170 detailed codes -> 9 broad fields.
+# The first two digits of the code identify the field family in the
+# PUMS data dictionary (e.g. 21xx = computer and information sciences).
+# Missing FOD1P means the person has no bachelor's degree.
+# ---------------------------------------------------------------------------
+
+DEGREE_FIELDS = {
+    21: "Computer & math", 37: "Computer & math",
+    24: "Engineering", 25: "Engineering",
+    13: "Natural sciences", 36: "Natural sciences", 50: "Natural sciences", 51: "Natural sciences",
+    61: "Health & medicine",
+    62: "Business",
+    23: "Education",
+    15: "Social sciences", 32: "Social sciences", 52: "Social sciences", 53: "Social sciences",
+    54: "Social sciences", 55: "Social sciences",
+    19: "Arts & humanities", 20: "Arts & humanities", 26: "Arts & humanities", 33: "Arts & humanities",
+    34: "Arts & humanities", 35: "Arts & humanities", 48: "Arts & humanities", 49: "Arts & humanities",
+    60: "Arts & humanities", 64: "Arts & humanities",
+}
+DEGREE_FIELD_OPTIONS = ["No degree", "Computer & math", "Engineering", "Natural sciences",
+                        "Health & medicine", "Business", "Education", "Social sciences",
+                        "Arts & humanities", "Other field"]
+
+
+def degree_field(fod1p: pd.Series) -> pd.Series:
+    """Broad field of the bachelor's degree; 'No degree' when FOD1P is missing."""
+    prefix = fod1p // 100                                   # 2102 -> 21
+    field = prefix.map(DEGREE_FIELDS).fillna("Other field")
+    field[fod1p.isna()] = "No degree"
+    return field
